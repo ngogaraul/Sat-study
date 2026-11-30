@@ -1,63 +1,50 @@
-# SAT Study - Python Exercises
 
-A collection of Python exercises covering bit manipulation, binary encoding,
-endian conversion, packet validation, telemetry decoding, CCSDS packets, and
-temperature scaling.
+# Spacecraft Telemetry Packet Tool
 
-## Requirements
+## About
 
-- Python 3.10 or newer
-- Dependencies listed in `requirements.txt`
+This project demonstrates how spacecraft telemetry data can be encoded into binary packets and decoded back into readable values using Python.
 
-## Setup
+## Technologies
 
-Clone or download the project, open a terminal in the project directory, and
-create a virtual environment:
+- Python
+- Python struct module
+- Git
+- GitHub
 
-```powers
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+## Current Features
+
+- Telemetry encoding
+- Telemetry decoding
+- Temperature validation
+- Voltage validation
+- Status validation
+- Satellite ID support
+- Big-endian byte ordering
+
+## Packet Structure
+
+| Field | Format | Size |
+|---|---|---|
+| Satellite ID | B | 1 byte |
+| Temperature | b | 1 byte |
+| Voltage | H | 2 bytes |
+| Status | B | 1 byte |
+
+Total packet size: 5 bytes.
+
+## How to Run
+
+Run the following command in your terminal:
+
+```bash
+python main.py
 ```
 
-## Running the examples
+## Future Improvements
 
-Run a script from the project directory:
-
-```powers
-python EngScaling.py
-python packetValidation.py
-python endianess.py
-python CCSDSPy\intocourse.py
-```
-
-The following files contain practice exercises or demonstrations:
-
-| File | Topic |
-| --- | --- |
-| `bitstringsEX2.py` | Creating and manipulating bit strings |
-| `btistringEX.py` | Signed and unsigned bit-string operations |
-| `day1_assignment.py` | Python fundamentals assignment |
-| `decodepacket.py` | Decoding an 24-bit telemetry packet |
-| `decoderReuse.py` | Reusable scaling and decoding helpers |
-| `EngScaling.py` | Converting raw values to engineering units |
-| `endianess.py` | Byte order and endian conversion |
-| `packetValidation.py` | Packet length, APID, and temperature validation |
-| `struct_assingment.py` | Binary data handling with the `struct` module |
-| `temperature.py` | Temperature scaling helper |
-| `CCSDSPy/intocourse.py` | Defining and decoding a CCSDS packet |
-
-## Running tests
-
-Run the test suite with pytest:
-
-```powers
-pytest
-```
-
-The temperature tests verify positive, negative, and zero values:
-
-```powers
-pytest test_temperature.py
-```
+- Reserved bytes
+- Bitwise operations
+- CCSDS Space Packet header
+- Packet parsing
+- Unit testing with pytest
